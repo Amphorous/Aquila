@@ -66,4 +66,7 @@ dependencyManagement {
 
 tasks.named('test') {
     useJUnitPlatform()
+    // Never let tests reach the real databases named in remuria.env or .env.
+    // System properties win over both files, and .invalid never resolves.
+    systemProperty 'SPRING_DATA_REDIS_HOST', 'db.invalid'
 }
